@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghaffar AI Solutions | Transform Your Business with AI</title>
+    <meta name="description" content="Ghaffar AI Solutions offers top-tier Artificial Intelligence, Web Development, Automation, and Machine Learning services in Shahdadpur, Pakistan.">
+    <meta name="keywords" content="AI Solutions, Ghaffar Arain, AI Chatbot, AI Automation, Machine Learning, Shahdadpur, Web Development">
+
+    <!-- Google Fonts (Poppins) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #0a0e17;
+            --bg-card: rgba(22, 28, 45, 0.75);
+            --primary-blue: #0062ff;
+            --primary-purple: #6c5ce7;
+            --accent-cyan: #00d2ff;
+            --text-light: #f8f9fa;
+            --text-muted: #a0aec0;
+            --glass-border: rgba(255, 255, 255, 0.125);
+            --gradient-primary: linear-gradient(135deg, #0062ff 0%, #6c5ce7 50%, #00d2ff 100%);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glassmorphism Styles */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 210, 255, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 98, 255, 0.25);
+        }
+
+        /* Buttons */
+        .btn-gradient {
+            background: var(--gradient-primary);
+            color: #fff;
+            border: none;
+            font-weight: 600;
+            border-radius: 30px;
+            padding: 12px 28px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 98, 255, 0.3);
+        }
+
+        .btn-gradient:hover {
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 210, 255, 0.5);
+        }
+
+        .btn-outline-custom {
+            border: 2px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            border-radius: 30px;
+            padding: 10px 26px;
+            font-weight: 600;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-custom:hover {
+            background: var(--accent-cyan);
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(10, 14, 23, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-light) !important;
+        }
+
+        .nav-link {
+            color: var(--text-light) !important;
+            font-weight: 500;
+            margin: 0 6px;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-cyan) !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 160px 0 100px 0;
+            position: relative;
+            background: radial-gradient(circle at 50% 20%, rgba(108, 92, 231, 0.15) 0%, rgba(10, 14, 23, 1) 70%);
+        }
+
+        .hero-img-container {
+            position: relative;
+            animation: floatAnimation 4s ease-in-out infinite;
+        }
+
+        @keyframes floatAnimation {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-weight: 700;
+            font-size: 2.5rem;
+        }
+
+        /* Pricing Card Highlight */
+        .pricing-card.highlight {
+            border: 2px solid var(--accent-cyan);
+            transform: scale(1.05);
+            background: rgba(22, 28, 45, 0.95);
+        }
+
+        /* Floating Action Buttons */
+        .floating-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .float-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 22px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .float-btn:hover {
+            transform: scale(1.15);
+            color: #fff;
+        }
+
+        .float-whatsapp { background-color: #25D366; }
+        .float-call { background-color: var(--primary-blue); }
+        .float-top { background-color: var(--primary-purple); display: none; }
+
+        /* Accordion Custom Styling */
+        .accordion-item {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            color: var(--text-light);
+            margin-bottom: 12px;
+            border-radius: 12px !important;
+            overflow: hidden;
+        }
+
+        .accordion-button {
+            background: transparent;
+            color: var(--text-light);
+            font-weight: 600;
+            box-shadow: none !important;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background: rgba(0, 98, 255, 0.1);
+            color: var(--accent-cyan);
+        }
+
+        .accordion-button::after {
+            filter: invert(1);
+        }
+
+        /* Contact Form Controls */
+        .form-control {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: #fff;
+            border-radius: 10px;
+            padding: 12px 16px;
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent-cyan);
+            color: #fff;
+            box-shadow: none;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 991px) {
+            .pricing-card.highlight {
+                transform: scale(1);
+            }
+            .hero-section {
+                padding-top: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Sticky Navigation Bar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                <i class="fa-solid fa-brain text-gradient fs-2"></i>
+                <span>Ghaffar <span class="text-gradient">AI</span></span>
+            </a>
+            <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">AI Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+                <div class="d-flex gap-2 mt-3 mt-lg-0">
+                    <a href="https://wa.me/923271978771" target="_blank" class="btn btn-outline-custom">
+                        <i class="fa-brands fa-whatsapp me-1"></i> WhatsApp
+                    </a>
+                    <a href="#contact" class="btn btn-gradient">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center gy-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <span class="badge bg-primary bg-opacity-20 text-info px-3 py-2 rounded-pill mb-3 border border-info border-opacity-25">Next-Gen AI Solutions</span>
+                    <h1 class="display-4 fw-bold lh-sm mb-3">Transform Your Business with <span class="text-gradient">Artificial Intelligence</span></h1>
+                    <p class="text-muted fs-5 mb-4">Empowering organizations with cutting-edge machine learning, bespoke AI automated workflows, intelligent chatbots, and predictive digital tools.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#services" class="btn btn-gradient btn-lg">Get Started</a>
+                        <a href="https://wa.me/923271978771" target="_blank" class="btn btn-outline-custom btn-lg">
+                            <i class="fa-brands fa-whatsapp me-2"></i>Contact on WhatsApp
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center" data-aos="fade-left">
+                    <div class="hero-img-container">
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80" alt="Futuristic AI Concept" class="img-fluid rounded-4 shadow-lg border border-secondary border-opacity-25">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. About Us -->
+    <section id="about" class="py-5">
+        <div class="container py-4">
+            <div class="row align-items-center gy-4">
+                <div class="col-lg-6" data-aos="zoom-in">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="AI Workspace" class="img-fluid rounded-4 shadow">
+                </div>
+                <div class="col-lg-6" data-aos="fade-up">
+                    <div class="section-title text-start mb-4">
+                        <h2 class="text-gradient">About Ghaffar AI Solutions</h2>
+                    </div>
+                    <p class="text-muted mb-4">Founded and driven by <strong>Ghaffar Arain</strong>, Ghaffar AI Solutions operates from Shahdadpur, Pakistan, offering intelligent tech solutions built for international scale. We bridges the gap between modern technology and real-world execution.</p>
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <div class="glass-card p-3 d-flex align-items-center gap-3">
+                                <i class="fa-solid fa-microchip fs-3 text-gradient"></i>
+                                <div><h6 class="mb-0">AI Expertise</h6><small class="text-muted">Modern Algorithms</small></div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="glass-card p-3 d-flex align-items-center gap-3">
+                                <i class="fa-solid fa-gears fs-3 text-gradient"></i>
+                                <div><h6 class="mb-0">Automation</h6><small class="text-muted">End-to-End Solutions</small></div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="glass-card p-3 d-flex align-items-center gap-3">
+                                <i class="fa-solid fa-bolt fs-3 text-gradient"></i>
+                                <div><h6 class="mb-0">Fast Delivery</h6><small class="text-muted">Agile Operations</small></div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="glass-card p-3 d-flex align-items-center gap-3">
+                                <i class="fa-solid fa-smile-beam fs-3 text-gradient"></i>
+                                <div><h6 class="mb-0">100% Satisfaction</h6><small class="text-muted">Client First Policy</small></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Our AI Services -->
+    <section id="services" class="py-5 bg-black bg-opacity-25">
+        <div class="container py-4">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Our <span class="text-gradient">AI Services</span></h2>
+                <p class="text-muted">High-impact artificial intelligence services tailored to propel your company modern forward.</p>
+            </div>
+            <div class="row g-4">
+                <!-- Service Cards -->
+                <script>
+                    const servicesList = [
+                        {icon: "fa-code", title: "AI Website Development", desc: "Building intelligent, self-optimizing, responsive websites powered by machine learning frameworks."},
+                        {icon: "fa-robot", title: "AI Chatbot Development", desc: "Custom conversational AI bots for 24/7 client communication across web and messaging channels."},
+                        {icon: "fa-diagram-project", title: "AI Automation", desc: "Streamline complex workflows and minimize operational fatigue through customized AI scripting."},
+                        {icon: "fa-image", title: "AI Image Generation", desc: "High-resolution graphic creative pipelines utilizing customized Diffusion models."},
+                        {icon: "fa-video", title: "AI Video Generation", desc: "Scalable corporate and marketing video production generated via generative models."},
+                        {icon: "fa-microphone-lines", title: "AI Voice Generation", desc: "Natural multi-lingual text-to-speech setups with precise tonal cloning."},
+                        {icon: "fa-terminal", title: "Prompt Engineering", desc: "Structured system prompt architectures optimized for LLMs like GPT-4, Claude, and Gemini."},
+                        {icon: "fa-brain", title: "Machine Learning Solutions", desc: "Custom analytics models built to read market trends and drive predictive business intelligence."},
+                        {icon: "fa-briefcase", title: "AI Business Automation", desc: "Transform back-office administration into automated, zero-error digital pathways."},
+                        {icon: "fa-bullhorn", title: "Digital Marketing with AI", desc: "Targeted campaigns driven by automated dynamic creative variations and data algorithms."},
+                        {icon: "fa-magnifying-glass-chart", title: "SEO Optimization", desc: "AI-first content optimization to conquer modern dynamic engine search indices."},
+                        {icon: "fa-palette", title: "Graphic Design using AI", desc: "Ultra-fast dynamic brand asset development for online multi-channel ecosystems."}
+                    ];
+
+                    servicesList.forEach((s, idx) => {
+                        document.write(`
+                            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="${(idx % 3) * 100}">
+                                <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
+                                    <div>
+                                        <div class="fs-2 text-gradient mb-3"><i class="fa-solid ${s.icon}"></i></div>
+                                        <h5 class="fw-bold mb-2">${s.title}</h5>
+                                        <p class="text-muted small">${s.desc}</p>
+                                    </div>
+                                    <a href="#contact" class="text-gradient fw-bold text-decoration-none mt-3 d-inline-block">Learn More <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                                </div>
+                            </div>
+                        `);
+                    });
+                </script>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Why Choose Us -->
+    <section class="py-5">
+        <div class="container py-4">
+            <div class="row align-items-center gy-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="section-title text-start mb-4">
+                        <h2>Why Choose <span class="text-gradient">Ghaffar AI</span></h2>
+                        <p class="text-muted">Combining local commitment with world-class computational standards.</p>
+                    </div>
+                    <ul class="list-unstyled d-flex flex-column gap-3">
+                        <li class="d-flex align-items-center gap-3"><i class="fa-solid fa-circle-check text-info fs-5"></i><span>Professional, Dedicated Technical Team</span></li>
+                        <li class="d-flex align-items-center gap-3"><i class="fa-solid fa-circle-check text-info fs-5"></i><span>Rapid Agile Prototyping & Fast Delivery</span></li>
+                        <li class="d-flex align-items-center gap-3"><i class="fa-solid fa-circle-check text-info fs-5"></i><span>Affordable Tier-Structured Pricing Models</span></li>
+                        <li class="d-flex align-items-center gap-3"><i class="fa-solid fa-circle-check text-info fs-5"></i><span>24/7 Technical Support & Operations Maintenance</span></li>
+                        <li class="d-flex align-items-center gap-3"><i class="fa-solid fa-circle-check text-info fs-5"></i><span>Modern Enterprise Technology Stack</span></li>
+                    </ul>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="row g-4">
+                        <div class="col-6">
+                            <div class="glass-card p-4 text-center">
+                                <h2 class="display-5 fw-bold text-gradient counter" data-target="500">0</h2>
+                                <p class="text-muted mb-0">Projects Completed</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="glass-card p-4 text-center">
+                                <h2 class="display-5 fw-bold text-gradient counter" data-target="100">0</h2>
+                                <p class="text-muted mb-0">Happy Clients</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="glass-card p-4 text-center">
+                                <h2 class="display-5 fw-bold text-gradient counter" data-target="5">0</h2>
+                                <p class="text-muted mb-0">Years Experience</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="glass-card p-4 text-center">
+                                <h2 class="display-5 fw-bold text-gradient">24/7</h2>
+                                <p class="text-muted mb-0">Support Availability</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Portfolio -->
+    <section id="portfolio" class="py-5 bg-black bg-opacity-25">
+        <div class="container py-4">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Our Featured <span class="text-gradient">Portfolio</span></h2>
+                <p class="text-muted">A look at some of our computational projects and deployed solutions.</p>
+            </div>
+            <div class="row g-4">
+                <script>
+                    const portfolioList = [
+                        {title: "AI Website Platform", cat: "Web System", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80"},
+                        {title: "Enterprise Chatbot", cat: "Conversational Bot", img: "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?auto=format&fit=crop&w=600&q=80"},
+                        {title: "Analytics AI Dashboard", cat: "Data Processing", img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80"},
+                        {title: "AI Mobile Ecosystem", cat: "iOS/Android App", img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80"},
+                        {title: "Smart Automation Core", cat: "Workflow Engine", img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80"},
+                        {title: "AI Branding & Dynamic Assets", cat: "Generative Media", img: "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=600&q=80"}
+                    ];
+
+                    portfolioList.forEach((p, i) => {
+                        document.write(`
+                            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="${i * 100}">
+                                <div class="glass-card overflow-hidden h-100">
+                                    <div class="overflow-hidden" style="height: 200px;">
+                                        <img src="${p.img}" alt="${p.title}" class="w-100 h-100 object-fit-cover" style="transition: transform 0.5s ease;">
+                                    </div>
+                                    <div class="p-4">
+                                        <span class="badge bg-primary bg-opacity-20 text-info mb-2">${p.cat}</span>
+                                        <h5 class="fw-bold">${p.title}</h5>
+                                    </div>
+                                </div>
+                            </div>
+                        `);
+                    });
+                </script>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Pricing Plans -->
+    <section id="pricing" class="py-5">
+        <div class="container py-4">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Flexible <span class="text-gradient">Pricing Plans</span></h2>
+                <p class="text-muted">Choose the scale that best fits your business vision.</p>
+            </div>
+            <div class="row g-4 align-items-center">
+                <!-- Starter Plan -->
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="glass-card p-4 text-center">
+                        <h4 class="fw-bold mb-3">Starter</h4>
+                        <p class="text-muted">For small businesses starting with AI</p>
+                        <h2 class="display-6 fw-bold text-gradient my-4">$299</h2>
+                        <ul class="list-unstyled d-flex flex-column gap-2 mb-4 text-start">
+                            <li><i class="fa-solid fa-check text-info me-2"></i> Basic AI Website Setup</li>
+                            <li><i class="fa-solid fa-check text-info me-2"></i> Simple Chatbot Integration</li>
+                            <li><i class="fa-solid fa-check text-info me-2"></i> Standard SEO Setup</li>
+                            <li><i class="fa-solid fa-check text-info me-2"></i> Email Support</li>
+                        </ul>
+                        <a href="https://wa.me/923271978771" class="btn btn-outline-custom w-100">Order Now</a>
+                    </div>
+                </div>
+                <!-- Professional Plan -->
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="glass-card p-4 text-center pricing-card highlight relative-top">
+                        <span class="badge bg-info text-dark mb-2">Most Popular</span>
+                        <h4 class="fw-bold mb-3">Professional</h4>
+                        <p class="text-muted">Ideal for growing companies seeking full automation</p>
+                        <h2 class="display-5 fw-bold text-gradient my-4">$699</h2>
+                        <ul class="list-unstyled d-flex flex-column gap-2 mb-4 text-start">
+                            <li><i class="fa-solid fa-check text-info me-2"></i> Custom AI Website Development</li>
+                            <li><i class="fa-solid fa-check text-info me-2"></i> Advanced Trained AI Chatbot</li>
+                            <li><i class="fa-solid fa-check text-info me-2"></i> Business Process Automation</li>
+                            <li><i class="fa-solid fa-check text-info me-2"></i> Dynamic SEO & Analytics</li>
+                            <li><i class="fa-solid fa-check text-info me-2"></i> Priority Support 24/7</li>
+                        </ul>
+                        <a href="https://wa.me/923271978771" class="btn btn-gradient w-100">Order Now</a>
+                    </div>
+                </div>
+                <!-- Enterprise Plan -->
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="glass-card p-4 text-center">
+                        <h4 class="fw-bold mb-3">Enterprise</h4>
+                        <p class="text-muted">Complete custom solutions for high-scale needs</p>
+                        <h2 class="display-6 fw-bold text-gradient my-4">$1499</h2>
+                        <ul class="list-unstyled d-flex flex-column gap-2 mb-4 text-start">
+                            <li><i class="fa-solid fa-check text-info me-2"></i> Custom ML Models Development</li>
+                            <li><i class="fa-solid fa-check text-info me-2"></i> Complex Multi-Agent Workflows</li>
+                            <li><i class="fa-solid fa-check text-info me-2"></i> Full Custom Digital Media Suite</li>
+                            <li><i class="fa-solid fa-check text-info me-2"></i> Dedicated Engineer Manager</li>
+                            <li><i class="fa-solid fa-check text-info me-2"></i> Unlimited SLA Technical Support</li>
+                        </ul>
+                        <a href="https://wa.me/923271978771" class="btn btn-outline-custom w-100">Order Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Client Testimonials -->
+    <section class="py-5 bg-black bg-opacity-25">
+        <div class="container py-4">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Client <span class="text-gradient">Testimonials</span></h2>
+                <p class="text-muted">What our global and regional partners say about working with us.</p>
+            </div>
+            <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="glass-card p-5 text-center max-w-700 mx-auto" style="max-width: 700px;">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" class="rounded-circle mb-3" width="80" height="80" alt="Client">
+                            <p class="fst-italic text-muted mb-3">"Ghaffar AI Solutions transformed our customer pipeline. The chatbot implementation reduced client wait time down to zero instantaneously!"</p>
+                            <h5 class="fw-bold mb-1">Sarah Jenkins</h5>
+                            <div class="text-warning">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="glass-card p-5 text-center max-w-700 mx-auto" style="max-width: 700px;">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" class="rounded-circle mb-3" width="80" height="80" alt="Client">
+                            <p class="fst-italic text-muted mb-3">"Exceptionally fast workflow automation. Ghaffar Arain personally ensured our system deployment went smoothly without any downtime."</p>
+                            <h5 class="fw-bold mb-1">Tariq Mahmood</h5>
+                            <div class="text-warning">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Frequently Asked Questions -->
+    <section id="faq" class="py-5">
+        <div class="container py-4">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Frequently Asked <span class="text-gradient">Questions</span></h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    What is AI and how can it benefit my organization?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    AI (Artificial Intelligence) automates repetitive logic, processes high volumes of operational data quickly, and unlocks seamless 24/7 engagement models for modern organizations.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    How long does an average AI project deployment take?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    Standard chatbots and automated website deployments typically take between 1 to 2 weeks. Custom enterprise model engineering timelines vary according to project requirements.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    What services does Ghaffar AI Solutions provide?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    We offer comprehensive end-to-end services including AI Web Development, Automated Chatbots, Dynamic Image/Video/Voice Generation pipelines, ML models, and complete Digital Marketing integrations.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. Call To Action -->
+    <section class="py-5">
+        <div class="container" data-aos="zoom-in">
+            <div class="glass-card p-5 text-center style-cta" style="background: linear-gradient(135deg, rgba(0, 98, 255, 0.2) 0%, rgba(108, 92, 231, 0.2) 100%);">
+                <h2 class="display-5 fw-bold mb-3">Let's Build Your AI Project Today</h2>
+                <p class="text-muted fs-5 mb-4">Partner with Ghaffar AI Solutions to elevate your business capabilities immediately.</p>
+                <div class="d-flex justify-content-center flex-wrap gap-3">
+                    <a href="#contact" class="btn btn-gradient btn-lg">Start Project</a>
+                    <a href="https://wa.me/923271978771" target="_blank" class="btn btn-outline-custom btn-lg">
+                        <i class="fa-brands fa-whatsapp me-2"></i>WhatsApp Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. Contact Section & 12. Google Map -->
+    <section id="contact" class="py-5 bg-black bg-opacity-25">
+        <div class="container py-4">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Get In <span class="text-gradient">Touch</span></h2>
+                <p class="text-muted">Connect directly with our primary operational node in Shahdadpur.</p>
+            </div>
+            <div class="row gy-5">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <div class="glass-card p-4 d-flex flex-column gap-4 h-100">
+                        <div>
+                            <h4 class="fw-bold text-gradient mb-3">Contact Information</h4>
+                            <p class="text-muted">Reach out directly via phone, WhatsApp, or stop by our office.</p>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="fa-solid fa-user text-gradient fs-4"></i>
+                            <div><strong class="d-block">Owner</strong><span class="text-muted">Ghaffar Arain</span></div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="fa-solid fa-location-dot text-gradient fs-4"></i>
+                            <div><strong class="d-block">Address</strong><span class="text-muted">Muslim Town, Shahdadpur, Pakistan</span></div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="fa-solid fa-phone text-gradient fs-4"></i>
+                            <div><strong class="d-block">Phone / WhatsApp</strong><span class="text-muted">+92 327 1978771</span></div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="fa-solid fa-envelope text-gradient fs-4"></i>
+                            <div><strong class="d-block">Email</strong><span class="text-muted">info@ghaffarai.com</span></div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="fa-solid fa-clock text-gradient fs-4"></i>
+                            <div><strong class="d-block">Working Hours</strong><span class="text-muted">Mon - Sat: 9:00 AM - 8:00 PM</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="glass-card p-4">
+                        <form id="contactForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Your Name</label>
+                                    <input type="text" class="form-control" required placeholder="John Doe">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Your Email</label>
+                                    <input type="email" class="form-control" required placeholder="john@example.com">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Subject</label>
+                                    <input type="text" class="form-control" required placeholder="AI Project Query">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Message</label>
+                                    <textarea class="form-control" rows="4" required placeholder="Tell us about your project requirements..."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-gradient w-100 py-3">Send Message</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map -->
+            <div class="row mt-5" data-aos="fade-up">
+                <div class="col-12">
+                    <div class="glass-card overflow-hidden p-2">
+                        <iframe class="w-100 rounded-3" style="height: 300px; border:0;" 
+                            src="https://maps.google.com/maps?q=Shahdadpur,%20Pakistan&t=&z=13&ie=UTF8&iwloc=&output=embed" 
+                            allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 13. Footer -->
+    <footer class="pt-5 pb-3 border-top border-secondary border-opacity-25">
+        <div class="container">
+            <div class="row gy-4 mb-4">
+                <div class="col-lg-4 col-md-6">
+                    <a class="navbar-brand d-flex align-items-center gap-2 mb-3" href="#">
+                        <i class="fa-solid fa-brain text-gradient fs-2"></i>
+                        <span class="fs-4">Ghaffar <span class="text-gradient">AI</span></span>
+                    </a>
+                    <p class="text-muted">Next-generation artificial intelligence, dynamic Web platforms, and custom machine integration engineering tailored for modern operations.</p>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3 text-gradient">Quick Links</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 text-muted">
+                        <li><a href="#home" class="text-decoration-none text-muted">Home</a></li>
+                        <li><a href="#about" class="text-decoration-none text-muted">About Us</a></li>
+                        <li><a href="#portfolio" class="text-decoration-none text-muted">Portfolio</a></li>
+                        <li><a href="#pricing" class="text-decoration-none text-muted">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3 text-gradient">Core Services</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 text-muted">
+                        <li>AI Web Development</li>
+                        <li>AI Chatbot Automation</li>
+                        <li>Machine Learning Models</li>
+                        <li>Prompt Architecture</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3 text-gradient">Connect With Us</h6>
+                    <div class="d-flex gap-3 fs-4 mb-3">
+                        <a href="https://wa.me/923271978771" target="_blank" class="text-light"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" class="text-light"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="#" class="text-light"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="text-light"><i class="fa-brands fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary border-opacity-25">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2 text-muted small">
+                <div>&copy; 2026 Ghaffar AI Solutions. All Rights Reserved. Designed by Ghaffar Arain.</div>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-muted text-decoration-none">Privacy Policy</a>
+                    <a href="#" class="text-muted text-decoration-none">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-container">
+        <!-- Scroll to Top Button -->
+        <a href="#" id="scrollTopBtn" class="float-btn float-top" title="Scroll To Top">
+            <i class="fa-solid fa-arrow-up"></i>
+        </a>
+        <!-- Direct Call Floating Button -->
+        <a href="tel:+923271978771" class="float-btn float-call" title="Call Us">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <!-- Floating WhatsApp Button -->
+        <a href="https://wa.me/923271978771" target="_blank" class="float-btn float-whatsapp" title="Chat on WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animations JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // Initialize AOS animations
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        // Scroll to Top Floating Logic
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                scrollTopBtn.style.display = "flex";
+            } else {
+                scrollTopBtn.style.display = "none";
+            }
+        };
+
+        scrollTopBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Counter Animation Logic
+        const counters = document.querySelectorAll('.counter');
+        let counterAnimated = false;
+
+        window.addEventListener('scroll', () => {
+            const scrollPos = window.scrollY + window.innerHeight;
+            counters.forEach(counter => {
+                if (scrollPos > counter.offsetTop && !counterAnimated) {
+                    const updateCount = () => {
+                        const target = +counter.getAttribute('data-target');
+                        const count = +counter.innerText;
+                        const inc = target / 100;
+                        if (count < target) {
+                            counter.innerText = Math.ceil(count + inc);
+                            setTimeout(updateCount, 20);
+                        } else {
+                            counter.innerText = target + "+";
+                        }
+                    };
+                    updateCount();
+                    counterAnimated = true;
+                }
+            });
+        });
+
+        // Form Submit Prevent Default
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! Ghaffar AI Solutions will get back to you shortly.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
